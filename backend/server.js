@@ -3,9 +3,19 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 
+// Ensure JWT_SECRET is set
+if (!process.env.JWT_SECRET) {
+  process.env.JWT_SECRET = 'fallback-secret-key-change-in-production';
+}
+
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: process.env.NODE_ENV === 'production' 
+    ? ['https://digital-library-frontend.onrender.com']
+    : ['http://localhost:3000'],
+  credentials: true
+}));
 app.use(express.json());
 app.use('/uploads', express.static('uploads'));
 

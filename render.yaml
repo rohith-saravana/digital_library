@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: digital-library-backend
+    env: node
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        value: mongodb+srv://rohithsaravana85_db_user:ZXDTi5IW1VEVHJH7@book-hub.arflcnj.mongodb.net/?appName=book-hub
+      - key: JWT_SECRET
+        generateValue: true
+
+  - type: web
+    name: digital-library-frontend
+    env: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: ./frontend/build
+    envVars:
+      - key: REACT_APP_API_URL
+        value: https://digital-library-backend.onrender.com
